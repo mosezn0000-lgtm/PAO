@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="minimal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>54 ХӨЗӨР — Бүрэн PAO сургалт · SRS & Mastery</title>
+  <style>
+    /* ===================== THEME TOKЕНS ===================== */
+    :root{
+      --bg:#f7fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --brand:#2563eb; --ok:#10b981; --warn:#f59e0b; --bad:#ef4444;
+      --border:#e5e7eb; --card-blur:none;
+      --shadow-sm:0 2px 8px rgba(15,23,42,.05);
+      --shadow-md:0 10px 30px rgba(15,23,42,.08);
+      --shadow-lg:0 20px 50px rgba(15,23,42,.12);
+      --radius-card:20px; --radius-btn:14px; --btn-ink:#fff; --btn-bg:var(--brand);
+      --btn-bg-ghost:#e2e8f0; --btn-ink-ghost:#1e293b; --btn-bg-flat:#eef2ff; --btn-ink-flat:#1e3a8a;
+      --tab-bg:#e5e7eb; --tab-ink:#1f2937; --tab-bg-active:#111827; --tab-ink-active:#fff;
+      --chip-bg:#fff; --chip-border:var(--border);
+      --kbd-bg:#fff; --kbd-border:#cbd5e1;
+      --input-bg:#fff; --input-ink:var(--ink);
+      --link:#1d4ed8;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220; --card:#0f192d; --ink:#e5eaf4; --muted:#93a0b3; --brand:#60a5fa; --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+      --border:#22304a; --card-blur:none; --btn-ink:#0b1220; --btn-bg:#60a5fa; --btn-bg-ghost:#1a2540; --btn-ink-ghost:#dbe5ff; --btn-bg-flat:#12213d; --btn-ink-flat:#c7d7ff;
+      --tab-bg:#1a2540; --tab-ink:#c7d7ff; --tab-bg-active:#e5eaf4; --tab-ink-active:#0b1220;
+      --chip-bg:#0b1220; --chip-border:#22304a; --kbd-bg:#0b1220; --kbd-border:#2b3a57; --input-bg:#0b1220; --input-ink:#e5eaf4; --link:#a5bffd;
+      --shadow-md:0 10px 30px rgba(0,0,0,.45);
+    }
+    [data-theme="minimal"]{}
+    [data-theme="glass"]{
+      --bg:linear-gradient(135deg,#c0d8ff 0%,#f5d0fe 100%);
+      --card:rgba(255,255,255,.22); --ink:#0f172a; --muted:#334155; --brand:#7c3aed; --border:rgba(255,255,255,.35);
+      --card-blur:saturate(160%) blur(18px); --btn-bg:rgba(124,58,237,.95); --btn-ink:#fff; --btn-bg-ghost:rgba(255,255,255,.35); --btn-ink-ghost:#111827; --btn-bg-flat:rgba(255,255,255,.45); --btn-ink-flat:#111827;
+      --tab-bg:rgba(255,255,255,.45); --tab-ink:#111827; --tab-bg-active:#111827; --tab-ink-active:#fff; --chip-bg:rgba(255,255,255,.35); --chip-border:rgba(255,255,255,.45); --kbd-bg:rgba(255,255,255,.5); --kbd-border:rgba(255,255,255,.7); --input-bg:rgba(255,255,255,.6); --input-ink:#0f172a; --link:#4f46e5;
+      --shadow-md:0 20px 50px rgba(26,26,44,.25);
+    }
+    [data-theme="material"]{
+      --bg:#f6f7fb; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --brand:#6750a4; --ok:#0ea5e9; --border:#e6e8ef; --card-blur:none;
+      --btn-bg:#6750a4; --btn-ink:#fff; --btn-bg-ghost:#e8def8; --btn-ink-ghost:#21005d; --btn-bg-flat:#d0bcff; --btn-ink-flat:#381e72;
+      --tab-bg:#ece6f0; --tab-ink:#381e72; --tab-bg-active:#381e72; --tab-ink-active:#fff;
+      --chip-bg:#faf7ff; --chip-border:#e8def8; --kbd-bg:#fff; --kbd-border:#d1d5db; --input-bg:#fff; --input-ink:#1f2937; --link:#5b4ab5;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md: 0 8px 24px rgba(0,0,0,.12); --shadow-lg: 0 16px 40px rgba(0,0,0,.18);
+    }
+    [data-theme="neo"]{
+      --bg:#e9eef7; --card:#e9eef7; --ink:#1f2937; --muted:#445268; --brand:#2f76ff; --ok:#0ea5e9; --border:#cfd7e6; --card-blur:none;
+      --btn-bg:#e9eef7; --btn-ink:#1f2937; --btn-bg-ghost:#e9eef7; --btn-ink-ghost:#1f2937; --btn-bg-flat:#e9eef7; --btn-ink-flat:#1f2937;
+      --tab-bg:#e9eef7; --tab-ink:#1f2937; --tab-bg-active:#2f76ff; --tab-ink-active:#fff;
+      --chip-bg:#e9eef7; --chip-border:#cfd7e6; --kbd-bg:#e9eef7; --kbd-border:#c7d0e0;
+      --shadow-sm: 8px 8px 16px #c8d0e0, -8px -8px 16px #ffffff;
+      --shadow-md: 12px 12px 24px #c8d0e0, -12px -12px 24px #ffffff;
+      --shadow-lg: 18px 18px 36px #c8d0e0, -18px -18px 36px #ffffff;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--link);text-decoration:none}
+    .wrap{max-width:1150px;margin:24px auto;padding:0 16px}
+
+    .card{background:var(--card);backdrop-filter:var(--card-blur);-webkit-backdrop-filter:var(--card-blur);border-radius:var(--radius-card);box-shadow:var(--shadow-md);padding:20px;margin:16px 0;border:1px solid var(--border)}
+    h1{font-size:clamp(26px,3vw,36px);margin:0 0 10px}
+    h2{font-size:clamp(18px,2.2vw,24px);margin:6px 0 10px}
+    p{line-height:1.65}
+    .row{display:flex;gap:16px;flex-wrap:wrap}
+    .col{flex:1 1 280px}
+    .btn{cursor:pointer;background:var(--btn-bg);color:var(--btn-ink);border:1px solid transparent;border-radius:var(--radius-btn);padding:10px 14px;font-weight:700;box-shadow:var(--shadow-sm);transition:.2s transform, .2s box-shadow}
+    .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+    .btn.ghost{background:var(--btn-bg-ghost);color:var(--btn-ink-ghost);box-shadow:none;border-color:var(--border)}
+    .btn.flat{background:var(--btn-bg-flat);color:var(--btn-ink-flat);box-shadow:none;border-color:var(--border)}
+    .btn.warn{background:var(--warn);color:#111827}
+    .btn.ok{background:var(--ok);color:#0b1220}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+    .pill{display:inline-block;background:#eef2ff;color:#312e81;border-radius:999px;padding:4px 10px;font-weight:700;font-size:12px}
+    .small{font-size:13px;color:var(--muted)}
+    .progress{height:12px;background:#e5e7eb;border-radius:20px;overflow:hidden;border:1px solid var(--border)}
+    .progress>div{height:100%;background:linear-gradient(90deg,#34d399,#10b981);width:0%}
+    .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:.25s}
+    .toast.show{opacity:1}
+    .chip{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--chip-border);border-radius:14px;padding:8px 10px;background:var(--chip-bg);backdrop-filter:var(--card-blur)}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace}
+    .kbd{border:1px solid var(--kbd-border);border-bottom-width:2px;border-radius:8px;padding:2px 6px;background:var(--kbd-bg)}
+    select,input[type="text"],input[type="file"]{background:var(--input-bg);color:var(--input-ink);border:1px solid var(--border);border-radius:10px;padding:8px}
+
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .tab{padding:8px 12px;border-radius:12px;background:var(--tab-bg);color:var(--tab-ink);cursor:pointer;font-weight:700;border:1px solid var(--border)}
+    .tab.active{background:var(--tab-bg-active);color:var(--tab-ink-active)}
+
+    /* Deck */
+    .deck{display:grid;grid-template-columns:repeat(13,1fr);gap:8px}
+    .cardbtn{user-select:none;cursor:pointer;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:6px 4px;text-align:center;font-weight:700;box-shadow:var(--shadow-sm)}
+    .cardbtn.red{color:#ef4444} .cardbtn.black{color:#111827}
+
+    .pao{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .pao>div{border:1px dashed var(--border);border-radius:14px;padding:10px}
+    .ex{font-size:15px;background:rgba(248,250,252,.6);border:1px solid var(--border);border-radius:14px;padding:10px}
+
+    /* Mastery Map */
+    .map{display:grid;grid-template-columns:repeat(13, minmax(44px,1fr));gap:6px}
+    .cell{border:1px solid var(--border);border-radius:10px;padding:6px;text-align:center;font-weight:700}
+    .lvl0{background:#e5e7eb}
+    .lvl1{background:#fee2e2}
+    .lvl2{background:#fde68a}
+    .lvl3{background:#fef3c7}
+    .lvl4{background:#dcfce7}
+    .lvl5{background:#bbf7d0}
+
+    @media print{ .no-print{display:none} body{background:#fff} .card{box-shadow:none;border:1px solid var(--border)} }
+  </style>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2563eb">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="row">
+        <div class="col">
+          <h1>54 хөзөр — Бүрэн PAO (P/A/O) сургалт</h1>
+          <p>Нэг файлтай, оффлайн ажилладаг сургалтын апп. Флашкарт, SRS (жигд давталт), 3-карт түүх, мастерийн газрын зураг, экспорт/импорт бүгд нэг дор.</p>
+          <p class="small">Эхлэх дараалал: <span class="pill">SRS Тренер</span> → <span class="pill">Флашкарт</span> → <span class="pill">3-карт түүх</span> → <span class="pill">Бүрэн багц</span></p>
+        </div>
+        <div class="col">
+          <b>Ахиц</b>
+          <div class="progress" aria-label="Ахиц"><div id="progressBar"></div></div>
+          <p class="small"><span id="masterKnown">0</span>/54 карт мастер (Box ≥ 4)</p>
+          <div class="row no-print" style="align-items:center">
+            <button id="resetBtn" class="btn ghost">Ахиц цэвэрлэх</button>
+            <div class="chip" title="Загвар солих">
+              <span class="small">🎨 Загвар</span>
+              <select id="themeSel">
+                <option value="minimal">Minimal</option>
+                <option value="dark">Dark</option>
+                <option value="glass">Glass</option>
+                <option value="material">Material</option>
+                <option value="neo">Neumorphism</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <div class="tabs">
+        <div class="tab active" data-tab="train">SRS Тренер</div>
+        <div class="tab" data-tab="flash">Флашкарт</div>
+        <div class="tab" data-tab="story">3-карт түүх</div>
+        <div class="tab" data-tab="full">Бүрэн багц (54)</div>
+        <div class="tab" data-tab="print">Хэвлэх</div>
+        <div class="tab" data-tab="settings">Тохиргоо</div>
+      </div>
+
+      <!-- TRAIN (SRS) -->
+      <div id="tab-train">
+        <div class="row">
+          <div class="col">
+            <b>Тренер</b>
+            <p class="small">Box 1–5 хооронд ахиулж, хугацаа нь болохоор (due) эргэж ирнэ. Таамаглаад дараа нь хариуг харж үнэл.</p>
+            <div class="chip">
+              <div>🕒 Due: <b id="dueCount">0</b> | Нийт: 54</div>
+              <div>
+                <label class="small"><input type="checkbox" id="reverseMode"/> Reverse (PAO → Карт)</label>
+                <label class="small"><input type="checkbox" id="autoAdvance" checked/> Дараагийн карт руу автоматаар</label>
+              </div>
+            </div>
+            <div class="card" id="trainerCard">
+              <div class="chip"><span id="trainLabel">—</span><span class="small">Box: <span id="trainBox">—</span> | Due: <span id="trainDue">—</span></span></div>
+              <div id="trainPrompt" style="font-size:20px;margin-top:6px">—</div>
+              <div id="trainHidden" class="ex" style="margin-top:10px;display:none">—</div>
+              <div class="row" style="margin-top:8px">
+                <button class="btn" id="revealBtn">Хариу харах (Space)</button>
+                <button class="btn ok" id="passBtn" disabled>Зөв (K)</button>
+                <button class="btn warn" id="failBtn" disabled>Алдаа (J)</button>
+                <button class="btn ghost" id="speakTrainBtn">📣 Дуугаар</button>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <b>Мастерийн газрын зураг</b>
+            <p class="small">Өнгө өндөрсөх тусам Box түвшин өссөн гэсэн үг.</p>
+            <div class="map" id="mapGrid"></div>
+            <div class="small" style="margin-top:6px">
+              <span class="pill" style="background:#e5e7eb;color:#111827">0</span>
+              <span class="pill" style="background:#fee2e2;color:#111827">1</span>
+              <span class="pill" style="background:#fde68a;color:#111827">2</span>
+              <span class="pill" style="background:#fef3c7;color:#111827">3</span>
+              <span class="pill" style="background:#dcfce7;color:#111827">4</span>
+              <span class="pill" style="background:#bbf7d0;color:#111827">5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLASH -->
+      <div id="tab-flash" style="display:none">
+        <div class="row">
+          <div class="col">
+            <div class="cardbox">
+              <div>
+                <label>Масть</label>
+                <select id="suitSel">
+                  <option value="S">♠ Хар</option>
+                  <option value="H">♥ Улаан</option>
+                  <option value="D">♦ Алмаз</option>
+                  <option value="C">♣ Цэцэг</option>
+                  <option value="J1">🃏 Жокер 1</option>
+                  <option value="J2">🃏 Жокер 2</option>
+                </select>
+              </div>
+              <div>
+                <label>Зэргийн дугаар</label>
+                <select id="rankSel"></select>
+              </div>
+              <div>
+                <button class="btn" id="showBtn">Харах</button>
+                <button class="btn" id="randomBtn">🎲 Санамсаргүй</button>
+                <button class="btn ghost" id="speakBtn">📣 Дуугаар</button>
+              </div>
+              <div class="chip">
+                <label class="small"><input type="checkbox" id="autoNextChk" checked/> “Мэднэ/Дахин” дарахад дараагийн карт руу</label>
+              </div>
+            </div>
+            <div id="cardInfo" style="margin-top:10px"></div>
+          </div>
+          <div class="col">
+            <b>Тоглоом: Би энэ картыг мэднэ ✅</b>
+            <p class="small">Картын PAO-г хэлчихээд дараах товчоор ахиулаарай.</p>
+            <div class="chip">
+              <span id="currentKey">—</span>
+              <div>
+                <button class="btn flat" id="knowBtn">Мэднэ (box↑)</button>
+                <button class="btn flat" id="unKnowBtn">Дахин (box=1)</button>
+              </div>
+            </div>
+            <div class="small" id="tip">Товчил: <span class="kbd">R</span> = random, <span class="kbd">Space</span> = reveal (тренерт), <span class="kbd">K</span> = зөв, <span class="kbd">J</span> = алдаа.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORY -->
+      <div id="tab-story" style="display:none">
+        <div class="row">
+          <div class="col">
+            <b>Санамсаргүй 3 карт</b>
+            <p class="small">1-р картын <b>Хүн</b>, 2-р картын <b>Үйлдэл</b>, 3-р картын <b>Объект</b>-оос түүх бүтээнэ.</p>
+            <div class="row">
+              <div class="col"><div class="chip"><span id="s1">—</span><button class="btn flat" onclick="reroll(1)">Солих</button></div></div>
+              <div class="col"><div class="chip"><span id="s2">—</span><button class="btn flat" onclick="reroll(2)">Солих</button></div></div>
+              <div class="col"><div class="chip"><span id="s3">—</span><button class="btn flat" onclick="reroll(3)">Солих</button></div></div>
+            </div>
+            <div class="pao" style="margin-top:10px">
+              <div><b>Хүн</b><div id="p1" class="small"></div></div>
+              <div><b>Үйлдэл</b><div id="a2" class="small"></div></div>
+              <div><b>Объект</b><div id="o3" class="small"></div></div>
+            </div>
+            <div class="ex" id="storyTxt">—</div>
+            <div class="row" style="margin-top:8px">
+              <button class="btn" onclick="buildStory()">3 карт сонгох</button>
+              <button class="btn ghost" onclick="speakStory()">📣 Дуугаар</button>
+            </div>
+          </div>
+          <div class="col">
+            <b>1 минутын сорил</b>
+            <p class="small">1 минутанд 6 түүх үүсгэж ярьж чадвал сайн! ⏱️</p>
+            <div class="chip"><span id="timer">—</span><button class="btn flat" onclick="startTimer()">Эхлүүлэх</button></div>
+            <div id="log" class="small mono" style="margin-top:8px;max-height:180px;overflow:auto"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FULL -->
+      <div id="tab-full" style="display:none">
+        <h2>Бүрэн багц — 54 картын PAO</h2>
+        <p class="small">Доорх карт дээр дарж PAO ба жишээ өгүүлбэрийг үзнэ үү.</p>
+        <div class="deck" id="deckGrid"></div>
+      </div>
+
+      <!-- PRINT -->
+      <div id="tab-print" style="display:none">
+        <h2>Хэвлэхэд бэлэн хүснэгт</h2>
+        <p class="small">Энэ хуудсыг <span class="kbd">Ctrl/⌘ + P</span> дарж хэвлэнэ. Бүх PAO жишээ өгүүлбэртэй.</p>
+        <div id="printTable"></div>
+        <button class="btn ghost no-print" onclick="window.print()">🖨️ Хэвлэх</button>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="tab-settings" style="display:none">
+        <div class="row">
+          <div class="col">
+            <h2>Экспорт / Импорт</h2>
+            <p class="small">Ахиц, SRS, байршил, загварын тохиргоог JSON-оор хадгал/сэргээ.</p>
+            <div class="row">
+              <button class="btn" id="exportBtn">📥 Экспорт (JSON)</button>
+              <label class="btn ghost" for="importFile">📤 Импорт</label>
+              <input type="file" id="importFile" accept="application/json" style="display:none">
+            </div>
+          </div>
+          <div class="col">
+            <h2>Энгийн санах орд (8 байршил)</h2>
+            <div class="grid" id="loci"></div>
+            <button class="btn ghost" onclick="editLoci()">Байршлууд засах</button>
+            <p class="small">3-картын түүхээ эдгээр байршилд байрлуулж хэлж давт.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="small">© Нэг файлтай сургалтын апп — таны төхөөрөмжид л хадгалагдана.</p>
+  </div>
+
+  <div id="toast" class="toast">Хадгалагдлаа ✅</div>
+
+<script>
+/* ===================== DATA ===================== */
+const PAO = {
+  'AS': {p:'Супер баатар', a:'нисэж байна', o:'манан үүл'}, '2S': {p:'Судлаач', a:'томруулдаг шилээр харж байна', o:'газрын зураг'}, '3S': {p:'Уулчин', a:'олсоор авирч байна', o:'мөсөн сүх'}, '4S': {p:'Далайн аялалчин', a:'далбаа өргөж байна', o:'жижиг завь'}, '5S': {p:'Зурагчин', a:'зураг дарж байна', o:'камер'}, '6S': {p:'Илбэчин', a:'илбэдэж байна', o:'оддын тоос'}, '7S': {p:'Тэмцээгч', a:'саад алгасаж байна', o:'шагналын медаль'}, '8S': {p:'Робот найз', a:'гайхалтай үсрэж байна', o:'цахилгаан боолт'}, '9S': {p:'Бяцхан одон орончин', a:'од тоолж байна', o:'тэлескоп'}, '10S':{p:'Сансарчин', a:'жингүйдэж байна', o:'сарны чулуу'}, 'JS': {p:'Шидтэн', a:'саваагаар эргүүлж байна', o:'гэрэлт бөмбөлөг'}, 'QS': {p:'Адал явдалт гүнж', a:'газрын зурагт тэмдэглэж байна', o:'алтан түлхүүр'}, 'KS': {p:'Адал явдалт ханхүү', a:'багаараа удирдаж байна', o:'туг далбаа'},
+  'AH': {p:'Ээж', a:'хоол хийж байна', o:'томууд сав'}, '2H': {p:'Аав', a:'машин угааж байна', o:'хөөс'}, '3H': {p:'Ах', a:'гитартай аялаж байна', o:'гитар'}, '4H': {p:'Эгч', a:'зураг будаж байна', o:'өнгөний харандаа'}, '5H': {p:'Өвөө', a:'шатрын нүүдэл хийж байна', o:'шатрын хүү'}, '6H': {p:'Эмээ', a:'жимс хатааж байна', o:'аарцтай таваг'}, '7H': {p:'Найз хүү', a:'скүтерээр давхиж байна', o:'тольтой шлем'}, '8H': {p:'Найз охин', a:'үс сүлжиж байна', o:'усан цацлага'}, '9H': {p:'Багш', a:'самбарт бичиж байна', o:'самбарын шохой'}, '10H':{p:'Хөрш ах', a:'цэцэг усалж байна', o:'усалгаа сав'}, 'JH': {p:'Гал сөнөөгч ах', a:'усаар цацаж байна', o:'хоолой'}, 'QH': {p:'Дуу дуулах эгч', a:'тайзан дээр дуулж байна', o:'микрофон'}, 'KH': {p:'Найз дасгалжуулагч', a:'баг дасгалжуулж байна', o:'шүгэл'},
+  'AD': {p:'Эмч', a:'зүрх сонсож байна', o:'стетоскоп'}, '2D': {p:'Цагдаа', a:'замын хөдөлгөөн удирдаж байна', o:'сэрүүлэг гэрэл'}, '3D': {p:'Барилгачин', a:'тоосго өрж байна', o:'алх'}, '4D': {p:'Инженер', a:'дизайн зурж байна', o:'зурагны самбар'}, '5D': {p:'Нярав', a:'мөнгө тоолж байна', o:'түрийвч'}, '6D': {p:'Жолооч', a:'автобус жолоодож байна', o:'жаваас'}, '7D': {p:'Сагсан бөмбөгчин', a:'гулгуулж байна', o:'сагсны бөмбөг'}, '8D': {p:'Тогооч', a:'талх шарах байна', o:'модон халбага'}, '9D': {p:'Лавлах ажилтан', a:'мэдээлэл өгч байна', o:'танилцуулга дэвтэр'}, '10D':{p:'Жүжигчин', a:'дүрдээ тоглож байна', o:'маск'}, 'JD': {p:'Зураглаач', a:'камер хөдөлгөж байна', o:'штатив'}, 'QD': {p:'Дуу зохиогч', a:'ая бичиж байна', o:'нотны дэвтэр'}, 'KD': {p:'Бизнес эрхлэгч', a:'илтгэл тавьж байна', o:'зөөврийн компьютер'},
+  'AC': {p:'Арслан', a:'сүрлэг алхаж байна', o:'алтлаг дэл'}, '2C': {p:'Баавгай', a:'зөгийн бал идэж байна', o:'балтай сав'}, '3C': {p:'Туулай', a:'үсэрч байна', o:'лууван'}, '4C': {p:'Дэлэн хуруу', a:'цасан дээр алхаж байна', o:'мөсөн талст'}, '5C': {p:'Тогоруу', a:'дэгдэж байна', o:'өндөг'}, '6C': {p:'Сармагчин', a:'дээснээс дүүжилж байна', o:'банан'}, '7C': {p:'Дельфин', a:'уснаас үсэрч байна', o:'далайн долгион'}, '8C': {p:'Яст мэлхий', a:'аюулгүйгээр нуугдаж байна', o:'хуяг'}, '9C': {p:'Хандгай', a:'өвсөнд бэлчиж байна', o:'том эвэр'}, '10C':{p:'Үнэг', a:'зальтай инээж байна', o:'улаан сүүл'}, 'JC': {p:'Бар', a:'сүүдэрт гэтэж байна', o:'судалтай нуруу'}, 'QC': {p:'Панда', a:'бамбар идэж байна', o:'бамбар'}, 'KC': {p:'Бүргэд', a:'тэнгэрт эргэлдэж байна', o:'том далавч'},
+  'J1': {p:'Шоучин', a:'инээлгэж байна', o:'өнгөлөг бөмбөлөг'}, 'J2': {p:'Илбэчний туслах', a:'хөвүүлж байна', o:'илбийн даашинз'}
+};
+const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const SUITS = ['S','H','D','C'];
+
+/* ===================== UTILS ===================== */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const THEME_KEY='pao_theme_v2'; const SRS_KEY='pao_srs_v2'; const LOCI_KEY='pao_loci'; const KNOWN_KEY='pao_known_legacy';
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1200) }
+function tts(text){ if(!('speechSynthesis' in window)) return alert('Дуугаар унших боломжгүй байна'); const u=new SpeechSynthesisUtterance(text); u.lang='mn-MN'; speechSynthesis.cancel(); speechSynthesis.speak(u) }
+function now(){ return Date.now(); }
+function fmtDate(ts){ if(!ts) return '—'; const d=new Date(ts); return d.toLocaleString(); }
+
+/* ===================== THEME ===================== */
+function applyTheme(name){ document.documentElement.setAttribute('data-theme', name); localStorage.setItem(THEME_KEY, name); }
+function initTheme(){ const saved=localStorage.getItem(THEME_KEY)||'minimal'; $('#themeSel').value=saved; applyTheme(saved); }
+$('#themeSel').addEventListener('change', (e)=> applyTheme(e.target.value));
+
+/* ===================== SRS MODEL ===================== */
+// Intervals (demo-д бодитой): [0, 6h, 1d, 3d, 7d, 14d]
+const SRS_INTERVALS=[0, 6*60*60*1000, 24*60*60*1000, 3*24*60*60*1000, 7*24*60*60*1000, 14*24*60*60*1000];
+let srs = JSON.parse(localStorage.getItem(SRS_KEY)||'{}'); // {key: {box:1..5, due:ts}}
+function getBox(k){ return srs[k]?.box||1; }
+function getDue(k){ return srs[k]?.due||0; }
+function schedule(k, box){ const b=Math.max(1, Math.min(5, box)); const due= now() + SRS_INTERVALS[b]; srs[k]={box:b, due}; saveSRS(); }
+function grade(k, ok){ const cur=getBox(k); const next = ok ? Math.min(cur+1,5) : 1; schedule(k, next); updateMastery(); renderMap(); }
+function saveSRS(){ localStorage.setItem(SRS_KEY, JSON.stringify(srs)); }
+function dueKeys(){ const t=now(); return keysAll().filter(k => getDue(k)<=t); }
+function keysAll(){ return [...SUITS.map(s=>RANKS.map(r=>r+s)).flat(), 'J1','J2']; }
+
+/* ===================== PROGRESS / MASTERY ===================== */
+function updateMastery(){
+  const all=keysAll();
+  const mastered = all.filter(k=> getBox(k)>=4 ).length;
+  $('#masterKnown').textContent = mastered;
+  const pct = Math.round(mastered/54*100);
+  $('#progressBar').style.width = pct+'%';
+}
+function renderMap(){
+  const g=$('#mapGrid'); g.innerHTML='';
+  const legend = {0:'lvl0',1:'lvl1',2:'lvl2',3:'lvl3',4:'lvl4',5:'lvl5'};
+  const all=keysAll();
+  all.forEach((k,i)=>{
+    const suit=k.slice(-1); const color=(suit==='H'||suit==='D')?'red':'black';
+    const b=getBox(k); const cls=legend[b]||'lvl0';
+    const d=document.createElement('div'); d.className='cell '+cls;
+    d.innerHTML = (k==='J1'||k==='J2') ? `🃏<div class="small">J${k[1]} · b${b}</div>`
+      : `<span style="color:${(color==='red')?'#ef4444':'#111827'}">${k.slice(0,-1)}${({'S':'♠','H':'♥','D':'♦','C':'♣'})[suit]}</span><div class="small">b${b}</div>`;
+    d.onclick=()=>{ renderCard(k); switchTab('flash'); };
+    g.appendChild(d);
+  });
+  $('#dueCount').textContent= dueKeys().length;
+}
+
+/* ===================== LOCI ===================== */
+let loci = JSON.parse(localStorage.getItem(LOCI_KEY)||'null') || ['🚪 Хаалга','🛋️ Буйдан','📺 Зурагт','🍽️ Гал тогоо','🛏️ Ор','🚿 Шүршүүр','🧸 Хайрцаг','🚗 Гараж'];
+function renderLoci(){ const wrap=$('#loci'); wrap.innerHTML=''; loci.forEach((l,i)=>{ const d=document.createElement('div'); d.className='chip'; d.innerHTML = `<span>${(i+1)}. ${l}</span>`; wrap.appendChild(d); }) }
+function editLoci(){ const t=prompt('8 байршлаа таслалтай бич (ж: Хаалга, Буйдан, ...)', loci.join(', ')); if(!t) return; loci = t.split(',').map(s=>s.trim()).slice(0,8); localStorage.setItem(LOCI_KEY, JSON.stringify(loci)); renderLoci(); toast('Хадгаллаа') }
+
+/* ===================== EXAMPLES ===================== */
+function example(k){
+  const d=PAO[k];
+  const tpls = [
+    () => `Нэг өдөр ${d.p} ${d.a}; ${d.o} ашиглан зорилгодоо дөхөж байлаа.`,
+    () => `${d.p} ${d.a} бөгөөд ${d.o} нь гол туслагч нь байв.`,
+    () => `${d.p} ${d.a}. Тэр ${d.o} ашиглан ажлаа амжууллаа.`,
+    () => `${d.p} ${d.a} тууштай үргэлжилж, ${d.o} үргэлж дэргэд нь байв.`,
+    () => `${d.p} ${d.a} үедээ ${d.o}-оо гарган хэрэглэв.`,
+    () => `${d.p} ${d.a} — ${d.o} түүнд яг хэрэгтэй зүйл байлаа.`
+  ];
+  return tpls[Math.floor(Math.random()*tpls.length)]();
+}
+
+/* ===================== CARD HELPERS ===================== */
+function cardLabel(k){
+  if(k==='J1') return '🃏 Жокер 1'; if(k==='J2') return '🃏 Жокер 2';
+  const suit = k.slice(-1), rank = k.slice(0,-1);
+  const suitChar = suit==='S'?'♠':suit==='H'?'♥':suit==='D'?'♦':'♣';
+  const color=(suit==='H'||suit==='D')?'red':'black';
+  return `<span style="color:${color==='red'?'#ef4444':'#111827'}">${rank}${suitChar}</span>`;
+}
+function renderCard(k){
+  const d=PAO[k];
+  const html = `
+  <div class="pao">
+    <div><b>Хүн (P)</b><div>${d.p}</div></div>
+    <div><b>Үйлдэл (A)</b><div>${d.a}</div></div>
+    <div><b>Объект (O)</b><div>${d.o}</div></div>
+  </div>
+  <div class="ex" style="margin-top:8px"><b>Жишээ өгүүлбэр:</b> <span id="exLine">${example(k)}</span></div>
+  <div class="chip" style="margin-top:6px">
+    <div>Карт: <span class="mono">${cardLabel(k)}</span></div>
+    <div class="small">Box: <b>${getBox(k)}</b> · Due: <b>${fmtDate(getDue(k))}</b></div>
+  </div>`;
+  $('#cardInfo').innerHTML = html; $('#currentKey').innerHTML = 'Идэвхтэй: '+cardLabel(k);
+}
+
+/* ===================== FLASH ===================== */
+const RANKS_LIST = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function fillRanks(){ const s=$('#suitSel').value; const rSel=$('#rankSel'); rSel.innerHTML='';
+  if(s==='J1'||s==='J2'){ rSel.disabled=true; rSel.innerHTML='<option value="1">—</option>'; }
+  else { rSel.disabled=false; RANKS_LIST.forEach(r=>{ const o=document.createElement('option'); o.value=r; o.textContent=r; rSel.appendChild(o) }) }
+}
+function keyFromUI(){ const s=$('#suitSel').value; if(s==='J1'||s==='J2') return s; const r=$('#rankSel').value; return r+s }
+$('#suitSel').addEventListener('change', fillRanks);
+$('#showBtn').addEventListener('click', ()=>{ const k=keyFromUI(); renderCard(k) });
+$('#speakBtn').addEventListener('click', ()=>{ const k=keyFromUI(); const d=PAO[k]; tts(`${d.p} ${d.a} ${d.o}`) });
+
+function weightedRandomKey(){
+  const all=keysAll();
+  const pool=[];
+  all.forEach(k=>{
+    const box=getBox(k)||1;
+    const w = 6 - box; // box бага байх тусам олон жин
+    for(let i=0;i<w;i++) pool.push(k);
+  });
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function pickRandomFlash(){
+  const k = weightedRandomKey();
+  if(k==='J1'||k==='J2'){ $('#suitSel').value = k; fillRanks(); }
+  else { const suit=k.slice(-1); const rank=k.slice(0,-1); $('#suitSel').value = suit; fillRanks(); $('#rankSel').value = rank; }
+  renderCard(k);
+}
+$('#randomBtn').addEventListener('click', pickRandomFlash);
+
+function autoNextFlash(){ return $('#autoNextChk')?.checked; }
+$('#knowBtn').addEventListener('click', ()=>{ const k=keyFromUI(); grade(k,true); if(autoNextFlash()) pickRandomFlash(); });
+$('#unKnowBtn').addEventListener('click', ()=>{ const k=keyFromUI(); grade(k,false); if(autoNextFlash()) pickRandomFlash(); });
+
+/* ===================== TRAINER (SRS) ===================== */
+let currentK=null, revealed=false;
+function nextTrain(){
+  const due = dueKeys();
+  let k;
+  if(due.length>0) k = due[Math.floor(Math.random()*due.length)];
+  else k = weightedRandomKey();
+  currentK=k; revealed=false;
+  const d=PAO[k];
+  $('#trainBox').textContent = getBox(k);
+  $('#trainDue').textContent = fmtDate(getDue(k));
+  $('#trainLabel').innerHTML = 'Карт: '+cardLabel(k);
+  const reverse = $('#reverseMode').checked;
+  if(reverse){
+    $('#trainPrompt').innerHTML = `<div class="pao"><div><b>P</b><div>${d.p}</div></div><div><b>A</b><div>${d.a}</div></div><div><b>O</b><div>${d.o}</div></div></div>`;
+    $('#trainHidden').innerHTML = `<b>Хариу:</b> ${cardLabel(k)}`;
+  }else{
+    $('#trainPrompt').innerHTML = `<div style="font-size:28px">${cardLabel(k)}</div><div class="small">PAO-г чангаар хэлээд дараа нь хариуг хар.</div>`;
+    $('#trainHidden').innerHTML = `<div class="pao"><div><b>P</b><div>${d.p}</div></div><div><b>A</b><div>${d.a}</div></div><div><b>O</b><div>${d.o}</div></div></div><div class="ex" style="margin-top:8px">${example(k)}</div>`;
+  }
+  $('#trainHidden').style.display='none';
+  $('#passBtn').disabled=true; $('#failBtn').disabled=true;
+}
+$('#revealBtn').addEventListener('click', ()=>{
+  if(!currentK) return; $('#trainHidden').style.display='block'; revealed=true; $('#passBtn').disabled=false; $('#failBtn').disabled=false;
+});
+$('#passBtn').addEventListener('click', ()=>{
+  if(!currentK) return; grade(currentK,true);
+  if($('#autoAdvance').checked){ nextTrain(); } else { toast('Box дээшиллээ ✅'); }
+});
+$('#failBtn').addEventListener('click', ()=>{
+  if(!currentK) return; grade(currentK,false);
+  if($('#autoAdvance').checked){ nextTrain(); } else { toast('Box 1 боллоо 🔁'); }
+});
+$('#speakTrainBtn').addEventListener('click', ()=>{ if(!currentK) return; const d=PAO[currentK]; tts(`${d.p} ${d.a} ${d.o}`); });
+
+/* ===================== STORY ===================== */
+function randomKey(){ const pool=[...keysAll()]; return pool[Math.floor(Math.random()*pool.length)] }
+function reroll(n){ const k=randomKey(); $('#s'+n).innerHTML=cardLabel(k); $('#s'+n).dataset.key=k; }
+function buildStory(){ reroll(1); reroll(2); reroll(3); const k1=$('#s1').dataset.key, k2=$('#s2').dataset.key, k3=$('#s3').dataset.key; const p=PAO[k1].p, a=PAO[k2].a, o=PAO[k3].o; $('#p1').textContent=p; $('#a2').textContent=a; $('#o3').textContent=o; $('#storyTxt').textContent = `Түүх: ${p} ${a} ${o}.`; }
+function speakStory(){ const t=$('#storyTxt').textContent.replace('Түүх: ',''); if(t) tts(t) }
+
+// Timer
+let timer=null, left=60, tick=0;
+function startTimer(){ clearInterval(timer); left=60; tick=0; $('#timer').textContent='60 сек'; $('#log').textContent=''; timer=setInterval(()=>{ left--; $('#timer').textContent=left+' сек'; if(left%10===0){ tick++; buildStory(); $('#log').textContent += `#${tick}: ` + $('#storyTxt').textContent + "\\n"; } if(left<=0){ clearInterval(timer); toast('Цаг дууслаа ⏱️'); } },1000) }
+
+/* ===================== FULL & PRINT ===================== */
+function renderDeck(){ const g=$('#deckGrid'); g.innerHTML=''; const all=keysAll(); all.forEach(k=>{ const suit=k.slice(-1); const color=(suit==='H'||suit==='D')?'red':'black'; const div=document.createElement('div'); div.className='cardbtn '+((color==='red')?'red':'black'); div.innerHTML = cardLabel(k); div.onclick=()=>{ renderCard(k); switchTab('flash') }; g.appendChild(div) }) }
+function renderPrint(){ const cont=$('#printTable'); let html='<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%">'; html+='<thead><tr style="background:#f1f5f9"><th>Карт</th><th>Хүн (P)</th><th>Үйлдэл (A)</th><th>Объект (O)</th><th>Жишээ өгүүлбэр</th></tr></thead><tbody>'; const all=keysAll(); all.forEach(k=>{ const d=PAO[k]; html+=`<tr><td>${cardLabel(k)}</td><td>${d.p}</td><td>${d.a}</td><td>${d.o}</td><td>${example(k)}</td></tr>` }); html+='</tbody></table>'; cont.innerHTML=html; }
+
+/* ===================== EXPORT / IMPORT ===================== */
+function doExport(){
+  const data = { srs, loci, theme: localStorage.getItem(THEME_KEY)||'minimal', legacy_known: JSON.parse(localStorage.getItem(KNOWN_KEY)||'[]') };
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='PAO_54_progress.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+$('#exportBtn').addEventListener('click', doExport);
+$('#importFile').addEventListener('change', (e)=>{
+  const f=e.target.files[0]; if(!f) return;
+  const reader = new FileReader();
+  reader.onload = (ev)=>{
+    try{
+      const obj = JSON.parse(ev.target.result);
+      if(obj.srs) { srs = obj.srs; saveSRS(); }
+      if(obj.loci) { loci = obj.loci; localStorage.setItem(LOCI_KEY, JSON.stringify(loci)); }
+      if(obj.theme){ applyTheme(obj.theme); $('#themeSel').value=obj.theme; }
+      toast('Амжилттай импортлов ✅');
+      renderLoci(); updateMastery(); renderMap(); nextTrain();
+    }catch(err){ alert('Импортын алдаа: '+err.message); }
+  };
+  reader.readAsText(f);
+});
+
+/* ===================== TABS & SHORTCUTS ===================== */
+function switchTab(name){
+  ['train','flash','story','full','print','settings'].forEach(n=>{ $('#tab-'+n).style.display = (n===name)?'block':'none'; });
+  $$('.tab').forEach(t=>t.classList.remove('active'));
+  const el = document.querySelector(`.tab[data-tab="${name}"]`); el && el.classList.add('active');
+  if(name==='full') renderDeck();
+  if(name==='print') renderPrint();
+  if(name==='settings') renderLoci();
+  if(name==='train') { renderMap(); nextTrain(); }
+}
+$$('.tab').forEach(t=> t.addEventListener('click', ()=> switchTab(t.dataset.tab)) );
+
+document.addEventListener('keydown', (e)=>{
+  if(e.target.tagName==='INPUT' || e.target.tagName==='SELECT' || e.target.tagName==='TEXTAREA') return;
+  if(e.key==='r' || e.key==='R'){ e.preventDefault(); pickRandomFlash(); }
+  if(e.key===' '){ // reveal in trainer
+    if($('#tab-train').style.display!=='none'){ e.preventDefault(); $('#revealBtn').click(); }
+  }
+  if(e.key==='k' || e.key==='K'){
+    if($('#tab-train').style.display!=='none'){ e.preventDefault(); $('#passBtn').click(); }
+  }
+  if(e.key==='j' || e.key==='J'){
+    if($('#tab-train').style.display!=='none'){ e.preventDefault(); $('#failBtn').click(); }
+  }
+});
+
+/* ===================== INIT ===================== */
+// Fill ranks, theme, initial renders
+function init(){
+  // Ensure all cards exist in SRS with default box=1 due=now so Due counter meaningful
+  keysAll().forEach(k=>{ if(!srs[k]) srs[k]={box:1, due:0}; });
+  saveSRS();
+  fillRanks();
+  initTheme();
+  renderDeck();
+  renderMap();
+  renderLoci();
+  updateMastery();
+  nextTrain();
+}
+$('#resetBtn').addEventListener('click', ()=>{
+  if(confirm('Ахиц, SRS, байршил, хуучин мэддэг картуудыг цэвэрлэх үү?')){
+    localStorage.removeItem(SRS_KEY);
+    localStorage.removeItem(LOCI_KEY);
+    localStorage.removeItem(KNOWN_KEY);
+    srs={}; loci=['🚪 Хаалга','🛋️ Буйдан','📺 Зурагт','🍽️ Гал тогоо','🛏️ Ор','🚿 Шүршүүр','🧸 Хайрцаг','🚗 Гараж'];
+    init();
+    toast('Сэргээв');
+  }
+});
+
+// Start
+init();
+switchTab('train');
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
+</body>
+</html>
